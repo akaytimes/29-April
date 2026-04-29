@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EzAssign - Master UK University Assignments | Learn Live with Expert Coaches</title>
+    <meta name="description" content="EzAssign: Live coaching to master UK assignments yourself. No ghostwriting, no misconduct. Learn real academic writing skills LIVE with UK experts.">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #1d4ed8 100%);
+            --secondary: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            --accent: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --shadow: 0 20px 25px -5px rgba(0, 0,0, 0.1), 0 10px 10px -5px rgba(0, 0,0, 0.04);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; line-height: 1.7; color: #334155; overflow-x: hidden; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+        /* Header */
+        header { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: var(--shadow); transition: all 0.3s; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
+        .logo { font-size: 1.8rem; font-weight: 800; background: var(--primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: #475569; text-decoration: none; font-weight: 500; transition: all 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background: var(--primary); transition: width 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: #1e40af; }
+        .mobile-menu { display: none; flex-direction: column; cursor: pointer; }
+        .mobile-menu span { width: 25px; height: 3px; background: #1e40af; margin: 3px 0; transition: 0.3s; }
+
+        /* Hero Section */
+        .hero { 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%); 
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            position: relative; 
+            overflow: hidden;
+        }
+        .hero::before {
+            content: ''; 
+            position: absolute; 
+            top: 0; left: 0; right: 0; bottom: 0; 
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)"><animate attributeName="r" values="100;150;100" dur="3s" repeatCount="indefinite"/></circle><circle cx="800" cy="300" r="80" fill="url(%23a)"><animate attributeName="r" values="80;120;80" dur="4s" repeatCount="indefinite"/></circle></svg>') no-repeat center/cover;
+            animation: float 20s ease-in-out infinite;
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; color: white; text-align: center; }
+        .hero h1 { 
+            font-size: clamp(3rem, 8vw, 5rem); 
+            font-weight: 800; 
+            line-height: 1.1; 
+            margin-bottom: 2rem; 
+            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            background-clip: text;
+        }
+        .hero-subtitle { 
+            font-size: 1.4rem; 
+            opacity: 0.9; 
+            margin-bottom: 3rem; 
+            max-width: 600px; 
+            margin-left: auto; 
+            margin-right: auto;
+        }
+        .learn-now-btn { 
+            display: inline-block; 
+            background: var(--secondary); 
+            color: white; 
+            padding: 20px 48px; 
+            font-size: 1.3rem; 
+            font-weight: 700; 
+            border-radius: 16px; 
+            text-decoration: none; 
+            box-shadow: var(--shadow); 
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+        .learn-now-btn::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition: left 0.5s;
+        }
+        .learn-now-btn:hover::before { left: 100%; }
+        .learn-now-btn:hover { transform: translateY(-4px); box-shadow: 0 35px 40px -10px rgba(16,185,129,0.4); }
+
+        /* Stats Section */
+        .stats { padding: 80px 0; background: var(--light); }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; }
+        .stat-item h3 { font-size: 3rem; font-weight: 800; background: var(--primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
+        .stat-item p { font-size: 1.1rem; color: #64748b; }
+
+        /* Process Bento Grid */
+        .process { padding: 120px 0; background: white; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-title { font-size: 3rem; font-weight: 800; background: var(--primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; }
+        .section-subtitle { font-size: 1.3rem; color: #64748b; max-width: 600px; margin: 0 auto; }
+        .bento-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 24px; 
+            margin-top: 4rem;
+        }
+        .bento-card { 
+            background: white; 
+            border-radius: 24px; 
+            padding: 2.5rem; 
+            box-shadow: var(--shadow); 
+            transition: all 0.4s; 
+            border: 1px solid #f1f5f9;
+            position: relative; overflow: hidden;
+        }
+        .bento-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--secondary);
+        }
+        .bento-card:hover { transform: translateY(-12px); box-shadow: 0 35px 60px -15px rgba(0,0,0,0.15); }
+        .bento-card i { font-size: 3rem; background: var(--secondary); color: white; width: 80px; height: 80px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+        .bento-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--dark); }
+
+        /* Why Choose - 10 Points */
+        .why-choose { padding: 120px 0; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-top: 4rem; }
+        .why-item { display: flex; gap: 1.5rem; padding: 2rem; background: white; border-radius: 20px; box-shadow: var(--shadow); transition: all 0.3s; }
+        .why-item:hover { transform: translateX(12px); }
+        .why-number { font-size: 2.5rem; font-weight: 800; background: var(--accent); color: white; width: 70px; height: 70px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .why-content h4 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .why-content p { color: #64748b; }
+
+        /* FAQ */
+        .faq { padding: 120px 0; background: white; }
+        .faq-item { margin-bottom: 1.5rem; background: #f8fafc; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .faq-question { 
+            padding: 1.5rem 2rem; 
+            background: white; 
+            cursor: pointer; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            font-weight: 600; 
+            transition: background 0.3s;
+        }
+        .faq-question:hover { background: #f1f5f9; }
+        .faq-answer { 
+            max-height: 0; 
+            overflow: hidden; 
+            background: #f8fafc; 
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            padding: 0 2rem;
+        }
+        .faq-answer.active { max-height: 200px; padding: 1.5rem 2rem; }
+        .faq-toggle { font-size: 1.2rem; transition: transform 0.3s; }
+        .faq-toggle.active { transform: rotate(45deg); }
+
+        /* CTA */
+        .cta-hero { padding: 120px 0; background: var(--primary); color: white; text-align: center; position: relative; overflow: hidden; }
+        .cta-hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 400px; height: 400px; background: rgba(255,255,255,0.1); border-radius: 50%; animation: float 6s ease-in-out infinite reverse; }
+        .cta-buttons { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; }
+
+        /* Footer */
+        footer { background: var(--dark); color: #94a3b8; padding: 60px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+        .footer-section h3 { color: white; margin-bottom: 1.5rem; font-size: 1.3rem; }
+        .contact-highlight { background: var(--secondary); color: white; padding: 1rem 1.5rem; border-radius: 12px; margin: 1rem 0; font-weight: 600; }
+
+        /* Animations */
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .bento-card, .why-item { animation: slideIn 0.6s ease-out forwards; }
+        .bento-card:nth-child(1) { animation-delay: 0.1s; }
+        .bento-card:nth-child(2) { animation-delay: 0.2s; }
+        .bento-card:nth-child(3) { animation-delay: 0.3s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu { display: flex; }
+            .hero h1 { font-size: 2.5rem; }
+            .bento-grid { grid-template-columns: 1fr; }
+            .why-grid { grid-template-columns: 1fr; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .learn-now-btn { width: 100%; max-width: 350px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">EzAssign</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#why">Why Us</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Master UK Assignments<br>LIVE with Expert Coaches</h1>
+            <p class="hero-subtitle">We don't write for you. We teach you LIVE on video calls to create real, plagiarism-free assignments that get top marks. No ghostwriting, no misconduct, 100% YOUR work.</p>
+            <a href="#process" class="learn-now-btn">🚀 LEARN NOW</a>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>500+</h3>
+                    <p>Students Coached</p>
+                </div>
+                <div class="stat-item">
+                    <h3>98%</h3>
+                    <p>Pass Rate</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Live Support</p>
+                </div>
+                <div class="stat-item">
+                    <h3>UK</h3>
+                    <p>University Focus</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="process">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Your 3-Step Learning Journey</h2>
+                <p class="section-subtitle">From confusion to confidence through live, personalized coaching</p>
+            </div>
+            <div class="bento-grid">
+                <div class="bento-card">
+                    <i class="fas fa-file-contract"></i>
+                    <h3>📋 Submit Brief</h3>
+                    <p>Share your assignment details & rubric. We analyze UK marking criteria and create your personal learning roadmap.</p>
+                </div>
+                <div class="bento-card">
+                    <i class="fas fa-video"></i>
+                    <h3>🎥 Live Coaching</h3>
+                    <p>1-on-1 video sessions where we teach you structure, research, and writing. YOU create every word.</p>
+                </div>
+                <div class="bento-card">
+                    <i class="fas fa-trophy"></i>
+                    <h3>✅ Submit Confidently</h3>
+                    <p>Review your own work with our feedback. Submit with 100% confidence knowing it's YOUR achievement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose - 10 Points -->
+    <section id="why" class="why-choose">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why EzAssign Beats Regular Helpers</h2>
+                <p class="section-subtitle">We're not like others who do ghostwriting. We teach you LIVE to create real assignments.</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="why-number">01</div>
+                    <div class="why-content">
+                        <h4>✅ LIVE Online Meetings</h4>
+                        <p>We teach you face-to-face on video calls, not just send files.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">02</div>
+                    <div class="why-content">
+                        <h4>🚫 No Ghost Writing</h4>
+                        <p>Zero risk of misconduct. Every word is YOURS, created live with us.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">03</div>
+                    <div class="why-content">
+                        <h4>🎓 Real Skills Learned</h4>
+                        <p>Master academic writing forever, not just pass one assignment.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">04</div>
+                    <div class="why-content">
+                        <h4>🇬🇧 UK University Experts</h4>
+                        <p>Coaches who know exact marking criteria of UK unis.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">05</div>
+                    <div class="why-content">
+                        <h4>🔒 100% Safe & Ethical</h4>
+                        <p>No fraud risk. Universities can't detect our method because it's real learning.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">06</div>
+                    <div class="why-content">
+                        <h4>📊 Guaranteed Results</h4>
+                        <p>98% students improve grades because they actually understand.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">07</div>
+                    <div class="why-content">
+                        <h4>💰 Better Value</h4>
+                        <p>Pay once, learn forever vs paying for every assignment.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">08</div>
+                    <div class="why-content">
+                        <h4>⏰ Flexible Scheduling</h4>
+                        <p>Live sessions fit YOUR timetable, 24/7 availability.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">09</div>
+                    <div class="why-content">
+                        <h4>📝 All Subjects Covered</h4>
+                        <p>Business, Nursing, Law, Engineering - we coach all UK courses.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">10</div>
+                    <div class="why-content">
+                        <h4>⭐ 500+ Happy Students</h4>
+                        <p>Proven track record with verified testimonials.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Everything you need to know before starting</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Will I get caught using EzAssign?</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>No chance.</strong> We don't write anything. You create every word live with our coach. Universities can't detect real learning. Zero misconduct risk.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How is this different from assignment mills?</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Assignment mills do ghostwriting (illegal). We do live coaching (100% ethical). You learn skills + pass assignment = win-win.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do you guarantee my grade?</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>98% of our students improve grades. We guarantee you'll learn the exact UK marking criteria needed for top marks.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How many sessions do I need?</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Typically 2-4 live sessions per assignment. We adapt to your deadline and learning speed.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What if I'm not good at writing?</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Perfect! That's why we're here. We start from basics and build your confidence step-by-step.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-hero">
+        <div class="container">
+            <h2 style="font-size: 3.5rem; font-weight: 800; margin-bottom: 1.5rem;">Ready to Master Your Next Assignment?</h2>
+            <p style="font-size: 1.4rem; opacity: 0.95; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Join 500+ students who've transformed their grades through live coaching
+            </p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/919256466594?text=Hi%20EzAssign%2C%20I'm%20ready%20to%20start%20live%20coaching%20for%20my%20UK%20assignment" class="learn-now-btn" target="_blank" style="background: var(--accent); box-shadow: 0 20px 25px -5px rgba(245,158,11,0.4);">
+                    📲 Start Live Coaching Now
+                </a>
+                <a href="mailto:ezassignglobal@gmail.com?subject=Live%20Coaching%20Inquiry" class="learn-now-btn" style="background: transparent; border: 2px solid rgba(255,255,255,0.3);">
+                    ✉️ Email Support
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>EzAssign</h3>
+                    <p>Live coaching for UK university success. Learn real academic writing skills.</p>
+                    <div class="contact-highlight">
+                        📞 +91-92564 66594
+                    </div>
+                    <div class="contact-highlight">
+                        ✉️ ezassignglobal@gmail.com
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <a href="#">Live Assignment Coaching</a>
+                    <a href="#">UK Rubric Analysis</a>
+                    <a href="#">Academic Writing Skills</a>
+                    <a href="#">All UK Universities</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Why Safe</h3>
+                    <a href="#">No Ghostwriting</a>
+                    <a href="#">Live Video Only</a>
+                    <a href="#">100% Your Work</a>
+                    <a href="#">Ethical & Legal</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Contact</h3>
+                    <a href="https://wa.me/919256466594" target="_blank">WhatsApp Chat</a>
+                    <a href="mailto:ezassignglobal@gmail.com">Send Email</a>
+                    <a href="tel:+919256466594">Call Now</a>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 2rem; border-top: 1px solid #334155; color: #64748b;">
+                <p>&copy; 2024 EzAssign. Live coaching for ethical academic success. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => {
+                const answer = item.nextElementSibling;
+                const toggle = item.querySelector('.faq-toggle');
+                
+                answer.classList.toggle('active');
+                toggle.classList.toggle('active');
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255,255,255,0.98)';
+            } else {
+                header.style.background = 'rgba(255,255,255,0.95)';
+            }
+        });
+
+        // Animate on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.bento-card, .why-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
